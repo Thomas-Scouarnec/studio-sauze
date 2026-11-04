@@ -41,8 +41,7 @@
   .word-boxes { border-collapse: collapse; }
   .word-boxes td { width: 46px; height: 46px; border: 1.5px solid var(--ink); }
   .strip { margin-top: 10px; }
-  .cut { margin: 0; padding-top: 4px; border-top: 2px dashed var(--ink); font-size: 12px; color: var(--muted); }
-  .cut span { font-size: 16px; color: var(--ink); }
+  .cut { margin: 0 0 6px; border-top: 2px dashed var(--ink); }
   .strip-card { display: flex; align-items: center; gap: 12px; padding: 6px 0 0; }
   .strip-head { width: 120px; flex: none; }
   .strip-head h2 { margin: 0 0 4px; font-size: 14px; }
@@ -188,7 +187,7 @@
 
   <!-- Cut-out strip: once cut, every box sits close to an edge, within reach of the punch -->
   <section class="strip" aria-labelledby="strip-title">
-    <p class="cut"><span aria-hidden="true">✂</span></p>
+    <div class="cut" aria-hidden="true"></div>
     <div class="strip-card">
       <div class="strip-head">
         <h2 id="strip-title">Carton à poinçonner</h2>
