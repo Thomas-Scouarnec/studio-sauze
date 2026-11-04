@@ -53,6 +53,7 @@
   .code { margin-top: 8px; padding: 6px 8px; border: 1.5px dashed var(--course); border-radius: 6px; }
   .code p { margin: 0 0 6px; }
   .example { color: var(--muted); font-size: 12.5px; }
+  .code .chest { margin: 6px 0 0; font-weight: 700; color: var(--course); }
   .code-boxes { border-collapse: collapse; }
   .code-boxes th { font-size: 11.5px; font-weight: 600; padding: 0 4px 2px; }
   .code-boxes td { width: 44px; height: 40px; border: 1.5px solid var(--ink); }
@@ -156,7 +157,7 @@
         <li>Cinq <strong>balises</strong> sont cachées dans les <strong>cercles</strong>. Trouve-les dans l'ordre que tu veux !</li>
         <li>Découpe le <strong>carton</strong> en bas de la feuille. À chaque balise, poinçonne une case libre.</li>
         <li>Avec l'<strong>alphabet des poinçons</strong>, découvre le mot mystère !</li>
-        <li>Puis trouve le <strong>code secret</strong> en comptant les trous (voir le carton).</li>
+        <li>Puis trouve le <strong>code secret</strong> en comptant les trous : il ouvre le <strong>coffre</strong> !</li>
         <li>Tourne la carte pour qu'elle soit dans le même sens que ce que tu vois : si la <strong>résidence</strong> est devant toi, elle doit être devant toi sur la carte.</li>
         <li>La <strong>cabane</strong> en bois est un repère : il n'y a pas de balise dedans.</li>
       </ol>
@@ -175,12 +176,13 @@
         <tbody><tr><td></td><td></td><td></td><td></td><td></td></tr></tbody>
       </table>
       <div class="code">
-        <p><strong>Code secret</strong> : compte les trous de la <strong>1ʳᵉ</strong>, de la <strong>3ᵉ</strong> et de la <strong>5ᵉ</strong> lettre du mot mystère.<br>
+        <p><strong>Code secret du coffre</strong> : compte les trous de la <strong>1ʳᵉ</strong>, de la <strong>3ᵉ</strong> et de la <strong>5ᵉ</strong> lettre du mot mystère.<br>
           <span class="example">Exemple : le poinçon du I a 1 trou → 1</span></p>
         <table class="code-boxes" aria-label="Les trois chiffres du code secret">
           <thead><tr><th scope="col">1ʳᵉ</th><th scope="col">3ᵉ</th><th scope="col">5ᵉ</th></tr></thead>
           <tbody><tr><td></td><td></td><td></td></tr></tbody>
         </table>
+        <p class="chest">🔓 Avec ce code, ouvre le coffre !</p>
       </div>
     </section>
   </div>
