@@ -13,7 +13,7 @@
     --hut: #7a3d0c;
     --line: #d4d4d8;
   }
-  @page { size: A4 portrait; margin: 10mm; }
+  @page { size: A4 portrait; margin: 8mm; }
   * { box-sizing: border-box; }
   body {
     margin: 0;
@@ -33,13 +33,23 @@
   h2 { font-size: 15px; margin: 0 0 6px; }
   ol, ul { margin: 0; padding-left: 20px; }
   li { margin-bottom: 3px; }
-  .legend { list-style: none; padding: 0; margin-top: 10px; }
-  .legend li { display: flex; align-items: center; gap: 8px; }
-  .card { width: 100%; border-collapse: collapse; }
-  .card th, .card td { border: 1.5px solid var(--ink); text-align: center; padding: 4px; }
-  .card th { font-size: 13px; }
-  .card td { height: 46px; }
-  .riddle { margin: 8px 0 0; font-size: 13px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; list-style: none; padding: 0; margin-top: 8px; }
+  .legend li { display: flex; align-items: center; gap: 6px; margin: 0; }
+  .riddle { margin: 0; font-size: 13px; }
+  .word-label { margin: 8px 0 4px; }
+  /* Big enough to write a capital letter in each box */
+  .word-boxes { border-collapse: collapse; }
+  .word-boxes td { width: 46px; height: 46px; border: 1.5px solid var(--ink); }
+  .strip { margin-top: 10px; }
+  .cut { margin: 0; padding-top: 4px; border-top: 2px dashed var(--ink); font-size: 12px; color: var(--muted); }
+  .cut span { font-size: 16px; color: var(--ink); }
+  .strip-card { display: flex; align-items: center; gap: 12px; padding: 6px 0 0; }
+  .strip-head { width: 120px; flex: none; }
+  .strip-head h2 { margin: 0 0 4px; font-size: 14px; }
+  .strip-head p { margin: 0; font-size: 12.5px; }
+  .strip-head .name-line { height: 20px; border-bottom: 1.5px dotted var(--ink); }
+  .card { flex: 1; border-collapse: collapse; }
+  .card td { height: 64px; border: 1.5px solid var(--ink); }
   .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .code { margin-top: 8px; padding: 6px 8px; border: 1.5px dashed var(--course); border-radius: 6px; }
   .code p { margin: 0 0 6px; }
@@ -49,12 +59,11 @@
   .code-boxes td { width: 44px; height: 40px; border: 1.5px solid var(--ink); }
   .credit { margin-top: 10px; font-size: 10.5px; color: var(--muted); }
   @media (max-width: 560px) { .below { grid-template-columns: 1fr; } }
-  /* A 140 mm map and shorter boxes keep the map, rules, card, riddle and code on one A4 sheet */
+  /* A 120 mm map keeps the map, rules, answers and the cut-out card on one A4 sheet */
   @media print {
     body { padding: 0; }
-    .map { width: 140mm; margin: 6px auto; }
-    .card td { height: 38px; }
-    .code-boxes td { height: 34px; }
+    .map { width: 120mm; margin: 6px auto; }
+    .code-boxes td { height: 30px; }
   }
 </style>
 </head>
@@ -146,7 +155,7 @@
       <ol>
         <li>Pars du <strong>triangle</strong>, devant l'entrée de la résidence.</li>
         <li>Cinq <strong>balises</strong> sont cachées dans les <strong>cercles</strong>. Trouve-les dans l'ordre que tu veux !</li>
-        <li>À chaque balise, poinçonne une case libre de ton carton.</li>
+        <li>Découpe le <strong>carton</strong> en bas de la feuille. À chaque balise, poinçonne une case libre.</li>
         <li>Avec l'<strong>alphabet des poinçons</strong>, découvre le mot mystère !</li>
         <li>Puis trouve le <strong>code secret</strong> en comptant les trous (voir le carton).</li>
         <li>Tourne la carte pour qu'elle soit dans le même sens que ce que tu vois : si la <strong>résidence</strong> est devant toi, elle doit être devant toi sur la carte.</li>
@@ -157,15 +166,15 @@
         <li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8" fill="none" stroke="#c4007a" stroke-width="2.5"/></svg> Balise à trouver</li>
         <li><svg width="22" height="22" viewBox="-12 -12 24 24" aria-hidden="true"><polygon points="-10,-1 0,-10 10,-1" fill="#7a3d0c"/><rect x="-7" y="-2" width="14" height="10" fill="#7a3d0c"/></svg> Cabane (repère)</li>
       </ul>
+      <p class="credit">Photo aérienne : © IGN – BD ORTHO®, Licence Ouverte Etalab 2.0. Positions des balises relevées sur place, à quelques mètres près.</p>
     </section>
     <section>
-      <h2>Mon carton de contrôle</h2>
-      <table class="card">
-        <caption class="visually-hidden">Cinq cases à poinçonner, une par balise</caption>
+      <h2>Mes réponses</h2>
+      <p class="riddle"><strong>Devinette :</strong> « Je suis une rivière de montagne. Je traverse Barcelonnette et je donne mon nom à toute la vallée. Qui suis-je ? »</p>
+      <p class="word-label"><strong>Mot mystère :</strong></p>
+      <table class="word-boxes" aria-label="Les cinq lettres du mot mystère">
         <tbody><tr><td></td><td></td><td></td><td></td><td></td></tr></tbody>
       </table>
-      <p class="riddle"><strong>Devinette :</strong> « Je suis une rivière de montagne. Je traverse Barcelonnette et je donne mon nom à toute la vallée. Qui suis-je ? »</p>
-      <p style="margin:6px 0 0">Mot mystère : _ _ _ _ _</p>
       <div class="code">
         <p><strong>Code secret</strong> : compte les trous de la <strong>1ʳᵉ</strong>, de la <strong>3ᵉ</strong> et de la <strong>5ᵉ</strong> lettre du mot mystère.<br>
           <span class="example">Exemple : le poinçon du I a 1 trou → 1</span></p>
@@ -174,11 +183,24 @@
           <tbody><tr><td></td><td></td><td></td></tr></tbody>
         </table>
       </div>
-      <p style="margin:6px 0 0">Prénom : ______________________</p>
-      <p style="margin:6px 0 0">Temps : ______________________</p>
-      <p class="credit">Photo aérienne : © IGN – BD ORTHO®, Licence Ouverte Etalab 2.0. Positions des balises relevées sur place, à quelques mètres près.</p>
     </section>
   </div>
+
+  <!-- Cut-out strip: once cut, every box sits close to an edge, within reach of the punch -->
+  <section class="strip" aria-labelledby="strip-title">
+    <p class="cut"><span aria-hidden="true">✂</span> Découpe ici avant de partir</p>
+    <div class="strip-card">
+      <div class="strip-head">
+        <h2 id="strip-title">Carton à poinçonner</h2>
+        <p>Prénom :</p>
+        <p class="name-line"></p>
+      </div>
+      <table class="card">
+        <caption class="visually-hidden">Cinq cases à poinçonner, une par balise</caption>
+        <tbody><tr><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+      </table>
+    </div>
+  </section>
 </div>
 </body>
 </html>
