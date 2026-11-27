@@ -1,116 +1,343 @@
 <!doctype html>
 <html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alphabet des poinçons</title>
-<style>
-  :root {
-    --ink: #1d1d1f;
-    --muted: #55555a;
-    --paper: #ffffff;
-    --course: #c4007a;
-    --line: #c8c8cc;
-  }
-  @page { size: A4 portrait; margin: 10mm; }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    padding: 16px;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-    line-height: 1.4;
-  }
-  .sheet { max-width: 190mm; margin: 0 auto; }
-  h1 { margin: 0; font-size: 26px; }
-  .intro { margin: 4px 0 14px; color: var(--muted); font-size: 14px; }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 8px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .letter {
-    border: 1.5px solid var(--line);
-    border-radius: 8px;
-    padding: 6px 4px 4px;
-    text-align: center;
-    break-inside: avoid;
-  }
-  .letter b { display: block; font-size: 24px; line-height: 1; }
-  .letter svg { display: block; width: 100%; max-width: 90px; height: auto; margin: 4px auto 0; }
-  .answers { margin-top: 12px; padding: 10px 12px; border: 1.5px dashed var(--course); border-radius: 8px; font-size: 14px; }
-  .answers h2 { margin: 0 0 4px; font-size: 16px; }
-  .answers p { margin: 0 0 6px; }
-  .answers .line { font-size: 18px; margin: 10px 0 4px; letter-spacing: 0.05em; }
-  @media (max-width: 560px) { .grid { grid-template-columns: repeat(4, 1fr); } }
-  /* Slightly smaller drawings keep the alphabet and the answer box on one A4 sheet */
-  @media print { body { padding: 0; } .letter svg { max-width: 72px; } }
-</style>
-</head>
-<body>
-<div class="sheet">
-  <h1>Alphabet des poinçons</h1>
-  <p class="intro">Compare les trous de ton carton avec les dessins pour trouver chaque lettre du mot mystère.</p>
-  <ul class="grid" id="alphabet"></ul>
-  <section class="answers" aria-labelledby="answers-title">
-    <h2 id="answers-title">✏️ À écrire au feutre effaçable</h2>
-    <p>Cette feuille reste à l'appartement : ne la poinçonne pas ! Écris tes réponses ici, puis efface-les pour les prochains enfants.</p>
-    <p class="line">Mot mystère : _ _ _ _ _</p>
-    <p class="line">Code secret : _ _ _</p>
-  </section>
-</div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Alphabet des poinçons</title>
+    <style>
+      :root {
+        --ink: #1d1d1f;
+        --muted: #55555a;
+        --paper: #ffffff;
+        --course: #c4007a;
+        --line: #c8c8cc;
+      }
+      @page {
+        size: A4 portrait;
+        margin: 10mm;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 16px;
+        background: var(--paper);
+        color: var(--ink);
+        font-family:
+          'Segoe UI',
+          system-ui,
+          -apple-system,
+          sans-serif;
+        line-height: 1.4;
+      }
+      .sheet {
+        max-width: 190mm;
+        margin: 0 auto;
+      }
+      h1 {
+        margin: 0;
+        font-size: 26px;
+      }
+      .intro {
+        margin: 4px 0 14px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 8px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .letter {
+        border: 1.5px solid var(--line);
+        border-radius: 8px;
+        padding: 6px 4px 4px;
+        text-align: center;
+        break-inside: avoid;
+      }
+      .letter b {
+        display: block;
+        font-size: 24px;
+        line-height: 1;
+      }
+      .letter svg {
+        display: block;
+        width: 100%;
+        max-width: 90px;
+        height: auto;
+        margin: 4px auto 0;
+      }
+      .answers {
+        margin-top: 12px;
+        padding: 10px 12px;
+        border: 1.5px dashed var(--course);
+        border-radius: 8px;
+        font-size: 14px;
+      }
+      .answers h2 {
+        margin: 0 0 4px;
+        font-size: 16px;
+      }
+      .answers p {
+        margin: 0 0 6px;
+      }
+      .answers .line {
+        font-size: 18px;
+        margin: 10px 0 4px;
+        letter-spacing: 0.05em;
+      }
+      @media (max-width: 560px) {
+        .grid {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+      /* Slightly smaller drawings keep the alphabet and the answer box on one A4 sheet */
+      @media print {
+        body {
+          padding: 0;
+        }
+        .letter svg {
+          max-width: 72px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sheet">
+      <h1>Alphabet des poinçons</h1>
+      <p class="intro">
+        Compare les trous de ton carton avec les dessins pour trouver chaque lettre du mot mystère.
+      </p>
+      <ul class="grid" id="alphabet"></ul>
+      <section class="answers" aria-labelledby="answers-title">
+        <h2 id="answers-title">✏️ À écrire au feutre effaçable</h2>
+        <p>
+          Cette feuille reste à l'appartement : ne la poinçonne pas ! Écris tes réponses ici, puis
+          efface-les pour les prochains enfants.
+        </p>
+        <p class="line">Mot mystère : _ _ _ _ _</p>
+        <p class="line">Code secret : _ _ _</p>
+      </section>
+    </div>
 
-<script>
-  // Each letter is a list of holes [x, y], one unit = the gap between two neighbouring holes.
-  // U, B, A, Y and E copy Alaïs's own punches; the other letters were invented so that no two look alike.
-  const PUNCHES = {
-    A: [[0,0],[1,0],[0,1],[1,1],[0,2],[1,2]],
-    B: [[1,0],[0,0.55],[2,0.45],[0,1.45],[2,1.35],[0,2.35],[2,2.25],[1,2.8]],
-    C: [[2,0],[1,0],[0,1],[0,2],[1,3],[2,3]],
-    D: [[0,0],[0,1],[0,2],[0,3],[1,1.5]],
-    E: [[1,0],[0.3,0.6],[1.7,0.6],[1,1.2],[1,1.8],[0.3,2.4],[1.7,2.4],[1,3]],
-    F: [[0,0],[1,0],[2,0],[0,1],[0,2],[0,3]],
-    G: [[1,0],[0,1.5],[2,1.5]],
-    H: [[1,0],[0,1],[1,1],[2,1],[1,2]],
-    I: [[0,0]],
-    J: [[1.5,0],[1.5,1],[1.5,2],[0.8,2.8],[0,2.2]],
-    K: [[0,0],[1,1],[2,2]],
-    L: [[0,0],[0,1],[0,2],[0,3],[1,3],[2,3]],
-    M: [[0,0],[0,1],[0,2],[1,0.6],[2,0],[2,1],[2,2]],
-    N: [[0,0],[1,0],[2,0]],
-    O: [[0,0],[1.5,0],[0,1.5],[1.5,1.5]],
-    P: [[0,0],[0,1],[0,2]],
-    Q: [[0,0],[1.5,0],[0,1.5],[1.5,1.5],[2.3,2.3]],
-    R: [[0,0],[1,0.75],[2,1.5],[1,2.25],[0,3]],
-    S: [[2,0],[1,0],[0,0.8],[1,1.5],[2,2.2],[1,3],[0,3]],
-    T: [[0,0],[1,0],[2,0],[1,1],[1,2],[1,3]],
-    U: [[0.5,0],[0.83,0.97],[1.16,1.93],[1.43,2.9],[0,0.7],[0.27,1.7],[0.56,2.6]],
-    V: [[0,0],[0.5,1],[1,2],[1.5,1],[2,0]],
-    W: [[0,0],[0.9,1],[1.8,0],[2.6,1]],
-    X: [[0,0],[2,0],[1,1],[0,2],[2,2]],
-    Y: [[0,0],[1.5,0],[0,1],[1.5,1],[0.75,1.5],[0.75,2.5]],
-    Z: [[0,0],[1,0],[2,0],[1,1.5],[0,3],[1,3],[2,3]],
-  };
+    <script>
+      // Each letter is a list of holes [x, y], one unit = the gap between two neighbouring holes.
+      // U, B, A, Y and E copy Alaïs's own punches; the other letters were invented so that no two look alike.
+      const PUNCHES = {
+        A: [
+          [0, 0],
+          [1, 0],
+          [0, 1],
+          [1, 1],
+          [0, 2],
+          [1, 2],
+        ],
+        B: [
+          [1, 0],
+          [0, 0.55],
+          [2, 0.45],
+          [0, 1.45],
+          [2, 1.35],
+          [0, 2.35],
+          [2, 2.25],
+          [1, 2.8],
+        ],
+        C: [
+          [2, 0],
+          [1, 0],
+          [0, 1],
+          [0, 2],
+          [1, 3],
+          [2, 3],
+        ],
+        D: [
+          [0, 0],
+          [0, 1],
+          [0, 2],
+          [0, 3],
+          [1, 1.5],
+        ],
+        E: [
+          [1, 0],
+          [0.3, 0.6],
+          [1.7, 0.6],
+          [1, 1.2],
+          [1, 1.8],
+          [0.3, 2.4],
+          [1.7, 2.4],
+          [1, 3],
+        ],
+        F: [
+          [0, 0],
+          [1, 0],
+          [2, 0],
+          [0, 1],
+          [0, 2],
+          [0, 3],
+        ],
+        G: [
+          [1, 0],
+          [0, 1.5],
+          [2, 1.5],
+        ],
+        H: [
+          [1, 0],
+          [0, 1],
+          [1, 1],
+          [2, 1],
+          [1, 2],
+        ],
+        I: [[0, 0]],
+        J: [
+          [1.5, 0],
+          [1.5, 1],
+          [1.5, 2],
+          [0.8, 2.8],
+          [0, 2.2],
+        ],
+        K: [
+          [0, 0],
+          [1, 1],
+          [2, 2],
+        ],
+        L: [
+          [0, 0],
+          [0, 1],
+          [0, 2],
+          [0, 3],
+          [1, 3],
+          [2, 3],
+        ],
+        M: [
+          [0, 0],
+          [0, 1],
+          [0, 2],
+          [1, 0.6],
+          [2, 0],
+          [2, 1],
+          [2, 2],
+        ],
+        N: [
+          [0, 0],
+          [1, 0],
+          [2, 0],
+        ],
+        O: [
+          [0, 0],
+          [1.5, 0],
+          [0, 1.5],
+          [1.5, 1.5],
+        ],
+        P: [
+          [0, 0],
+          [0, 1],
+          [0, 2],
+        ],
+        Q: [
+          [0, 0],
+          [1.5, 0],
+          [0, 1.5],
+          [1.5, 1.5],
+          [2.3, 2.3],
+        ],
+        R: [
+          [0, 0],
+          [1, 0.75],
+          [2, 1.5],
+          [1, 2.25],
+          [0, 3],
+        ],
+        S: [
+          [2, 0],
+          [1, 0],
+          [0, 0.8],
+          [1, 1.5],
+          [2, 2.2],
+          [1, 3],
+          [0, 3],
+        ],
+        T: [
+          [0, 0],
+          [1, 0],
+          [2, 0],
+          [1, 1],
+          [1, 2],
+          [1, 3],
+        ],
+        U: [
+          [0.5, 0],
+          [0.83, 0.97],
+          [1.16, 1.93],
+          [1.43, 2.9],
+          [0, 0.7],
+          [0.27, 1.7],
+          [0.56, 2.6],
+        ],
+        V: [
+          [0, 0],
+          [0.5, 1],
+          [1, 2],
+          [1.5, 1],
+          [2, 0],
+        ],
+        W: [
+          [0, 0],
+          [0.9, 1],
+          [1.8, 0],
+          [2.6, 1],
+        ],
+        X: [
+          [0, 0],
+          [2, 0],
+          [1, 1],
+          [0, 2],
+          [2, 2],
+        ],
+        Y: [
+          [0, 0],
+          [1.5, 0],
+          [0, 1],
+          [1.5, 1],
+          [0.75, 1.5],
+          [0.75, 2.5],
+        ],
+        Z: [
+          [0, 0],
+          [1, 0],
+          [2, 0],
+          [1, 1.5],
+          [0, 3],
+          [1, 3],
+          [2, 3],
+        ],
+      };
 
-  // Every drawing sits in the same 3 × 4 box, centred, so sizes compare fairly.
-  const BOX_W = 3.2, BOX_H = 4.2, R = 0.27;
-  const list = document.getElementById('alphabet');
-  for (const [letter, holes] of Object.entries(PUNCHES)) {
-    const xs = holes.map(h => h[0]), ys = holes.map(h => h[1]);
-    const dx = (BOX_W - (Math.max(...xs) + Math.min(...xs))) / 2;
-    const dy = (BOX_H - (Math.max(...ys) + Math.min(...ys))) / 2;
-    const dots = holes.map(([x, y]) =>
-      `<circle cx="${(x + dx).toFixed(2)}" cy="${(y + dy).toFixed(2)}" r="${R}" fill="#1d1d1f"/>`).join('');
-    const li = document.createElement('li');
-    // No letter is highlighted: that would give the mystery word away.
-    li.className = 'letter';
-    li.innerHTML = `<b>${letter}</b><svg viewBox="0 0 ${BOX_W} ${BOX_H}" role="img" aria-label="Poinçon de la lettre ${letter} : ${holes.length} trou${holes.length > 1 ? 's' : ''}">${dots}</svg>`;
-    list.appendChild(li);
-  }
-</script>
-</body>
+      // Every drawing sits in the same 3 × 4 box, centred, so sizes compare fairly.
+      const BOX_W = 3.2,
+        BOX_H = 4.2,
+        R = 0.27;
+      const list = document.getElementById('alphabet');
+      for (const [letter, holes] of Object.entries(PUNCHES)) {
+        const xs = holes.map((h) => h[0]),
+          ys = holes.map((h) => h[1]);
+        const dx = (BOX_W - (Math.max(...xs) + Math.min(...xs))) / 2;
+        const dy = (BOX_H - (Math.max(...ys) + Math.min(...ys))) / 2;
+        const dots = holes
+          .map(
+            ([x, y]) =>
+              `<circle cx="${(x + dx).toFixed(2)}" cy="${(y + dy).toFixed(2)}" r="${R}" fill="#1d1d1f"/>`,
+          )
+          .join('');
+        const li = document.createElement('li');
+        // No letter is highlighted: that would give the mystery word away.
+        li.className = 'letter';
+        li.innerHTML = `<b>${letter}</b><svg viewBox="0 0 ${BOX_W} ${BOX_H}" role="img" aria-label="Poinçon de la lettre ${letter} : ${holes.length} trou${holes.length > 1 ? 's' : ''}">${dots}</svg>`;
+        list.appendChild(li);
+      }
+    </script>
+  </body>
 </html>

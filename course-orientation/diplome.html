@@ -1,160 +1,296 @@
 <!doctype html>
 <html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Diplôme d'orientation</title>
-<style>
-  :root {
-    --navy: #14213d;
-    --teal: #1f7a8c;
-    --orange: #f26a1b;
-    --magenta: #c4007a;
-    --paper: #fbf8f2;
-    --contour: #e0a46b;
-  }
-  @page { size: A4 landscape; margin: 10mm; }
-  * { box-sizing: border-box; }
-  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  body {
-    margin: 0;
-    padding: 16px;
-    background: #ffffff;
-    color: var(--navy);
-    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-  }
-  /* 277 × 185 mm fits inside an A4 landscape page with 10 mm margins */
-  .diploma {
-    position: relative;
-    width: 100%;
-    max-width: 277mm;
-    aspect-ratio: 277 / 185;
-    margin: 0 auto;
-    background: var(--paper);
-    border: 3px solid var(--navy);
-    outline: 1px solid var(--orange);
-    outline-offset: -11px;
-    overflow: hidden;
-    text-align: center;
-    padding: 4% 9% 0;
-  }
-  .scene { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .content { position: relative; }
-  .kicker {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    margin: 0;
-    font-size: clamp(11px, 1.5vw, 15px);
-    font-weight: 700;
-    letter-spacing: 0.28em;
-    text-transform: uppercase;
-    color: var(--teal);
-  }
-  .kicker svg { width: 22px; height: 22px; flex: none; }
-  h1 {
-    margin: 1.5% 0 0;
-    font-size: clamp(38px, 8vw, 84px);
-    font-weight: 900;
-    letter-spacing: 0.14em;
-    line-height: 1;
-    color: var(--navy);
-  }
-  .rule { display: block; width: 14%; height: 5px; margin: 1.8% auto 1.5%; border-radius: 3px;
-          background: linear-gradient(90deg, var(--magenta), var(--orange)); }
-  .subtitle { margin: 0; font-size: clamp(15px, 2.3vw, 23px); font-weight: 600; }
-  .mission { margin: 3% 0 0; font-size: clamp(20px, 3.2vw, 32px); font-weight: 800; color: var(--orange); }
-  .badges {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin: 2% 0 0;
-    padding: 0;
-    list-style: none;
-  }
-  .badges li {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 0.35em 0.9em;
-    border: 2px solid var(--teal);
-    border-radius: 999px;
-    background: #fff;
-    font-size: clamp(12px, 1.7vw, 17px);
-    font-weight: 600;
-  }
-  .badges svg { width: 16px; height: 16px; flex: none; }
-  .holidays {
-    margin: 3.5% 0 0;
-    font-size: clamp(18px, 2.8vw, 28px);
-    font-weight: 800;
-    letter-spacing: 0.22em;
-    color: var(--magenta);
-  }
-  .sign { margin: 0.8% 0 0; font-size: clamp(13px, 1.7vw, 17px); font-style: italic; }
-  @media print { body { padding: 0; } .diploma { width: 277mm; } }
-</style>
-</head>
-<body>
-<main class="diploma">
-  <!-- Background: line-drawn peaks in the corners, mountain ridges along the bottom -->
-  <svg class="scene" viewBox="0 0 1000 668" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <!-- Top-left peaks, drawn as outlines with a snow line and a summit flag -->
-    <g fill="none" stroke="#1f7a8c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.5">
-      <path d="M20,250 L95,140 L130,185 L175,110 L255,250"/>
-      <path d="M78,165 L95,178 L108,165"/>
-      <path d="M160,132 L175,145 L190,132"/>
-      <path d="M175,110 L175,80"/>
-    </g>
-    <polygon points="175,80 197,87 175,94" fill="#f26a1b" opacity="0.8"/>
-    <!-- Top-right peaks -->
-    <g fill="none" stroke="#1f7a8c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.5">
-      <path d="M745,250 L820,120 L860,175 L905,130 L985,250"/>
-      <path d="M802,150 L820,165 L837,150"/>
-      <path d="M890,150 L905,162 L920,150"/>
-    </g>
-    <!-- Two alpine choughs gliding -->
-    <g fill="none" stroke="#14213d" stroke-width="2.5" stroke-linecap="round" opacity="0.55">
-      <path d="M880,75 q10,-9 20,0 q10,-9 20,0"/>
-      <path d="M40,95 q8,-7 16,0 q8,-7 16,0"/>
-    </g>
-    <!-- Far ridge -->
-    <polygon points="0,668 0,560 90,520 170,548 260,500 360,545 450,505 540,550 640,495 740,540 830,505 920,540 1000,515 1000,668" fill="#1f7a8c" opacity="0.55"/>
-    <!-- Near ridge -->
-    <polygon points="0,668 0,600 120,565 230,600 340,560 470,605 590,570 700,610 820,568 930,600 1000,585 1000,668" fill="#14213d"/>
-    <polygon points="340,560 356,568 342,574 326,568" fill="#fbf8f2"/>
-    <polygon points="820,568 836,576 822,582 806,576" fill="#fbf8f2"/>
-    <polygon points="120,565 134,572 122,577 108,572" fill="#fbf8f2"/>
-    <!-- Fir trees standing on the near ridge, same colour so they read as its silhouette -->
-    <g fill="#14213d">
-      <polygon points="40,592 55,550 70,592"/><polygon points="68,588 80,558 92,588"/>
-      <polygon points="900,594 915,552 930,594"/><polygon points="926,597 938,566 950,597"/>
-    </g>
-  </svg>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Diplôme d'orientation</title>
+    <style>
+      :root {
+        --navy: #14213d;
+        --teal: #1f7a8c;
+        --orange: #f26a1b;
+        --magenta: #c4007a;
+        --paper: #fbf8f2;
+        --contour: #e0a46b;
+      }
+      @page {
+        size: A4 landscape;
+        margin: 10mm;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      body {
+        margin: 0;
+        padding: 16px;
+        background: #ffffff;
+        color: var(--navy);
+        font-family:
+          'Segoe UI',
+          system-ui,
+          -apple-system,
+          sans-serif;
+      }
+      /* 277 × 185 mm fits inside an A4 landscape page with 10 mm margins */
+      .diploma {
+        position: relative;
+        width: 100%;
+        max-width: 277mm;
+        aspect-ratio: 277 / 185;
+        margin: 0 auto;
+        background: var(--paper);
+        border: 3px solid var(--navy);
+        outline: 1px solid var(--orange);
+        outline-offset: -11px;
+        overflow: hidden;
+        text-align: center;
+        padding: 4% 9% 0;
+      }
+      .scene {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .content {
+        position: relative;
+      }
+      .kicker {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin: 0;
+        font-size: clamp(11px, 1.5vw, 15px);
+        font-weight: 700;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: var(--teal);
+      }
+      .kicker svg {
+        width: 22px;
+        height: 22px;
+        flex: none;
+      }
+      h1 {
+        margin: 1.5% 0 0;
+        font-size: clamp(38px, 8vw, 84px);
+        font-weight: 900;
+        letter-spacing: 0.14em;
+        line-height: 1;
+        color: var(--navy);
+      }
+      .rule {
+        display: block;
+        width: 14%;
+        height: 5px;
+        margin: 1.8% auto 1.5%;
+        border-radius: 3px;
+        background: linear-gradient(90deg, var(--magenta), var(--orange));
+      }
+      .subtitle {
+        margin: 0;
+        font-size: clamp(15px, 2.3vw, 23px);
+        font-weight: 600;
+      }
+      .mission {
+        margin: 3% 0 0;
+        font-size: clamp(20px, 3.2vw, 32px);
+        font-weight: 800;
+        color: var(--orange);
+      }
+      .badges {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 2% 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .badges li {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 0.35em 0.9em;
+        border: 2px solid var(--teal);
+        border-radius: 999px;
+        background: #fff;
+        font-size: clamp(12px, 1.7vw, 17px);
+        font-weight: 600;
+      }
+      .badges svg {
+        width: 16px;
+        height: 16px;
+        flex: none;
+      }
+      .holidays {
+        margin: 3.5% 0 0;
+        font-size: clamp(18px, 2.8vw, 28px);
+        font-weight: 800;
+        letter-spacing: 0.22em;
+        color: var(--magenta);
+      }
+      .sign {
+        margin: 0.8% 0 0;
+        font-size: clamp(13px, 1.7vw, 17px);
+        font-style: italic;
+      }
+      @media print {
+        body {
+          padding: 0;
+        }
+        .diploma {
+          width: 277mm;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="diploma">
+      <!-- Background: line-drawn peaks in the corners, mountain ridges along the bottom -->
+      <svg
+        class="scene"
+        viewBox="0 0 1000 668"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+      >
+        <!-- Top-left peaks, drawn as outlines with a snow line and a summit flag -->
+        <g
+          fill="none"
+          stroke="#1f7a8c"
+          stroke-width="2.5"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+          opacity="0.5"
+        >
+          <path d="M20,250 L95,140 L130,185 L175,110 L255,250" />
+          <path d="M78,165 L95,178 L108,165" />
+          <path d="M160,132 L175,145 L190,132" />
+          <path d="M175,110 L175,80" />
+        </g>
+        <polygon points="175,80 197,87 175,94" fill="#f26a1b" opacity="0.8" />
+        <!-- Top-right peaks -->
+        <g
+          fill="none"
+          stroke="#1f7a8c"
+          stroke-width="2.5"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+          opacity="0.5"
+        >
+          <path d="M745,250 L820,120 L860,175 L905,130 L985,250" />
+          <path d="M802,150 L820,165 L837,150" />
+          <path d="M890,150 L905,162 L920,150" />
+        </g>
+        <!-- Two alpine choughs gliding -->
+        <g fill="none" stroke="#14213d" stroke-width="2.5" stroke-linecap="round" opacity="0.55">
+          <path d="M880,75 q10,-9 20,0 q10,-9 20,0" />
+          <path d="M40,95 q8,-7 16,0 q8,-7 16,0" />
+        </g>
+        <!-- Far ridge -->
+        <polygon
+          points="0,668 0,560 90,520 170,548 260,500 360,545 450,505 540,550 640,495 740,540 830,505 920,540 1000,515 1000,668"
+          fill="#1f7a8c"
+          opacity="0.55"
+        />
+        <!-- Near ridge -->
+        <polygon
+          points="0,668 0,600 120,565 230,600 340,560 470,605 590,570 700,610 820,568 930,600 1000,585 1000,668"
+          fill="#14213d"
+        />
+        <polygon points="340,560 356,568 342,574 326,568" fill="#fbf8f2" />
+        <polygon points="820,568 836,576 822,582 806,576" fill="#fbf8f2" />
+        <polygon points="120,565 134,572 122,577 108,572" fill="#fbf8f2" />
+        <!-- Fir trees standing on the near ridge, same colour so they read as its silhouette -->
+        <g fill="#14213d">
+          <polygon points="40,592 55,550 70,592" />
+          <polygon points="68,588 80,558 92,588" />
+          <polygon points="900,594 915,552 930,594" />
+          <polygon points="926,597 938,566 950,597" />
+        </g>
+      </svg>
 
-  <div class="content">
-    <p class="kicker">
-      <svg viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="#fff" stroke="#14213d" stroke-width="2"/><polygon points="33,1 33,33 1,33" fill="#f26a1b"/></svg>
-      Course d'orientation · Le Sauze
-      <svg viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="#fff" stroke="#14213d" stroke-width="2"/><polygon points="33,1 33,33 1,33" fill="#f26a1b"/></svg>
-    </p>
+      <div class="content">
+        <p class="kicker">
+          <svg viewBox="0 0 34 34" aria-hidden="true">
+            <rect
+              x="1"
+              y="1"
+              width="32"
+              height="32"
+              fill="#fff"
+              stroke="#14213d"
+              stroke-width="2"
+            />
+            <polygon points="33,1 33,33 1,33" fill="#f26a1b" />
+          </svg>
+          Course d'orientation · Le Sauze
+          <svg viewBox="0 0 34 34" aria-hidden="true">
+            <rect
+              x="1"
+              y="1"
+              width="32"
+              height="32"
+              fill="#fff"
+              stroke="#14213d"
+              stroke-width="2"
+            />
+            <polygon points="33,1 33,33 1,33" fill="#f26a1b" />
+          </svg>
+        </p>
 
-    <h1>DIPLÔME</h1>
-    <span class="rule" aria-hidden="true"></span>
-    <p class="subtitle">d'as de la course d'orientation</p>
+        <h1>DIPLÔME</h1>
+        <span class="rule" aria-hidden="true"></span>
+        <p class="subtitle">d'as de la course d'orientation</p>
 
-    <p class="mission">Mission accomplie !</p>
-    <ul class="badges">
-      <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="#1f7a8c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>5 balises trouvées</li>
-      <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="#1f7a8c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Mot mystère découvert</li>
-      <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="#1f7a8c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Code secret ouvert</li>
-    </ul>
+        <p class="mission">Mission accomplie !</p>
+        <ul class="badges">
+          <li>
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                d="M3 8.5 6.5 12 13 4.5"
+                fill="none"
+                stroke="#1f7a8c"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              /></svg
+            >5 balises trouvées
+          </li>
+          <li>
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                d="M3 8.5 6.5 12 13 4.5"
+                fill="none"
+                stroke="#1f7a8c"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              /></svg
+            >Mot mystère découvert
+          </li>
+          <li>
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                d="M3 8.5 6.5 12 13 4.5"
+                fill="none"
+                stroke="#1f7a8c"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              /></svg
+            >Code secret ouvert
+          </li>
+        </ul>
 
-    <p class="holidays">BONNES VACANCES !</p>
-    <p class="sign">La famille Scouarnec</p>
-  </div>
-</main>
-</body>
+        <p class="holidays">BONNES VACANCES !</p>
+        <p class="sign">La famille Scouarnec</p>
+      </div>
+    </main>
+  </body>
 </html>
