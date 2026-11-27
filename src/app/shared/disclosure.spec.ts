@@ -20,6 +20,8 @@ import { DisclosureDirective } from './disclosure';
         <li><a href="#one" (click)="$event.preventDefault(); menu.close(false)">One</a></li>
         <li><a href="#two">Two</a></li>
       </ul>
+      <!-- Focusable while the panel is hidden: a hidden link can't take focus. -->
+      <input class="inside" aria-label="Inside" />
     </div>
     <button type="button" class="outside">Outside</button>
   `,
@@ -76,10 +78,11 @@ describe('DisclosureDirective', () => {
   });
 
   it('should not move focus on Escape while closed', async () => {
-    const { links } = await render();
-    links[1].focus();
-    links[1].dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
-    expect(document.activeElement).toBe(links[1]);
+    const { host } = await render();
+    const inside = host.querySelector<HTMLInputElement>('.inside')!;
+    inside.focus();
+    inside.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    expect(document.activeElement).toBe(inside);
   });
 
   it('should close on a click outside, not on a click inside', async () => {

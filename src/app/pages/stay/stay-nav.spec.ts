@@ -140,6 +140,9 @@ describe('StayNavComponent', () => {
     it('should close the list on Escape and put focus back on the bar', async () => {
       const { fixture, button, links, click } = await renderBar();
       document.body.appendChild(fixture.nativeElement);
+      // jsdom ignores the narrow-screen media query that shows the bar, and a
+      // `display: none` button can't take focus: show it as a phone would.
+      button().style.display = 'flex';
       await click(button());
       links()[1].focus();
 
